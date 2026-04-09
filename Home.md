@@ -63,22 +63,22 @@ These are hard constraints that are fixed and non-negotiable for the project. Al
  
 | Priority | ID | Requirement | Reasoning |
 |----------|----|-------------|-----------|
-| 🔴 High | [FR-1.1](https://github.com/djtarulis/cs690devops/issues/2) | Mark titles as Watched / Watching / Want to Watch | Core state tracking — everything else builds on this |
-| 🔴 High | [FR-1.2](https://github.com/djtarulis/cs690devops/issues/3) | Log season and episode for series | Directly solves Lucas's opening problem |
-| 🔴 High | [FR-2.1](https://github.com/djtarulis/cs690devops/issues/5) | Add a title manually | Entry point for the entire watchlist feature |
-| 🔴 High | [FR-3.1](https://github.com/djtarulis/cs690devops/issues/9) | Filter and sort watchlist | Makes the list usable once it grows beyond a handful of items |
-| 🔴 High | [FR-6.1](https://github.com/djtarulis/cs690devops/issues/17) | Add a title with only a name (minimal friction) | Encourages consistent use; a lengthy entry flow will be abandoned |
-| 🟡 Medium | [FR-1.3](https://github.com/djtarulis/cs690devops/issues/4) | View watch history | Useful reference, but secondary to tracking in-progress content |
-| 🟡 Medium | [FR-2.2](https://github.com/djtarulis/cs690devops/issues/6) | Attach a note or source to a title | Adds context but not required for the core loop |
-| 🟡 Medium | [FR-2.3](https://github.com/djtarulis/cs690devops/issues/7) | Remove or archive titles | Necessary for list hygiene but not day-one critical |
-| 🟡 Medium | [FR-2.4](https://github.com/djtarulis/cs690devops/issues/8) | Prioritize or reorder items | Pairs with UC-4; only valuable once the list has volume |
-| 🟡 Medium | [FR-4.1](https://github.com/djtarulis/cs690devops/issues/11) | Assign priority level to a title | Enables sorting by importance |
-| 🟡 Medium | [FR-4.2](https://github.com/djtarulis/cs690devops/issues/12) | Sort watchlist by priority | Requires FR-4.1 first |
-| 🟡 Medium | [FR-6.2](https://github.com/djtarulis/cs690devops/issues/18) | Search autocomplete for titles | Reduces misspellings, but complex to implement in a console UI |
-| 🟢 Low | [FR-3.2](https://github.com/djtarulis/cs690devops/issues/10) | Tag or categorize titles | Nice to have for organization; adds UI complexity |
-| 🟢 Low | [FR-4.3](https://github.com/djtarulis/cs690devops/issues/13) | Suggest next title to watch | Dependent on having sufficient history and priorities set |
-| 🟢 Low | [FR-5.1](https://github.com/djtarulis/cs690devops/issues/14) | Display streaming platform per title | Requires external data integration |
-| 🟢 Low | [FR-5.2](https://github.com/djtarulis/cs690devops/issues/15) | Refresh platform availability | Infrastructure complexity; low MVP value |
+| 🔴 High | [FR-1.1](https://github.com/djtarulis/CS690FinalProject/issues/1) | Mark titles as Watched / Watching / Want to Watch | Core state tracking — everything else builds on this |
+| 🔴 High | [FR-1.2](https://github.com/djtarulis/CS690FinalProject/issues/2) | Log season and episode for series | Directly solves Lucas's opening problem |
+| 🔴 High | [FR-2.1](https://github.com/djtarulis/CS690FinalProject/issues/4) | Add a title manually | Entry point for the entire watchlist feature |
+| 🔴 High | [FR-3.1](https://github.com/djtarulis/CS690FinalProject/issues/8) | Filter and sort watchlist | Makes the list usable once it grows beyond a handful of items |
+| 🔴 High | [FR-6.1](https://github.com/djtarulis/CS690FinalProject/issues/15) | Add a title with only a name (minimal friction) | Encourages consistent use; a lengthy entry flow will be abandoned |
+| 🟡 Medium | [FR-1.3](https://github.com/djtarulis/CS690FinalProject/issues/3) | View watch history | Useful reference, but secondary to tracking in-progress content |
+| 🟡 Medium | [FR-2.2](https://github.com/djtarulis/CS690FinalProject/issues/5) | Attach a note or source to a title | Adds context but not required for the core loop |
+| 🟡 Medium | [FR-2.3](https://github.com/djtarulis/CS690FinalProject/issues/6) | Remove or archive titles | Necessary for list hygiene but not day-one critical |
+| 🟡 Medium | [FR-2.4](https://github.com/djtarulis/CS690FinalProject/issues/7) | Prioritize or reorder items | Pairs with UC-4; only valuable once the list has volume |
+| 🟡 Medium | [FR-4.1](https://github.com/djtarulis/CS690FinalProject/issues/10) | Assign priority level to a title | Enables sorting by importance |
+| 🟡 Medium | [FR-4.2](https://github.com/djtarulis/CS690FinalProject/issues/11) | Sort watchlist by priority | Requires FR-4.1 first |
+| 🟡 Medium | [FR-6.2](https://github.com/djtarulis/CS690FinalProject/issues/16) | Search autocomplete for titles | Reduces misspellings, but complex to implement in a console UI |
+| 🟢 Low | [FR-3.2](https://github.com/djtarulis/CS690FinalProject/issues/9) | Tag or categorize titles | Nice to have for organization; adds UI complexity |
+| 🟢 Low | [FR-4.3](https://github.com/djtarulis/CS690FinalProject/issues/12) | Suggest next title to watch | Dependent on having sufficient history and priorities set |
+| 🟢 Low | [FR-5.1](https://github.com/djtarulis/CS690FinalProject/issues/13) | Display streaming platform per title | Requires external data integration |
+| 🟢 Low | [FR-5.2](https://github.com/djtarulis/CS690FinalProject/issues/14) | Refresh platform availability | Infrastructure complexity; low MVP value |
  
 ---
  
@@ -86,16 +86,16 @@ These are hard constraints that are fixed and non-negotiable for the project. Al
  
 | Priority | ID | Requirement | Reasoning |
 |----------|----|-------------|-----------|
-| 🔴 High | [NFR-3.1](https://github.com/djtarulis/cs690devops/issues/23) | Data must persist reliably | Without persistence, the app is useless — users lose all their data on exit |
-| 🔴 High | [NFR-1.1](https://github.com/djtarulis/cs690devops/issues/19) | Add a title in under 10 seconds | A slow capture flow breaks the quick-capture use case entirely |
-| 🔴 High | [NFR-6.1](https://github.com/djtarulis/cs690devops/issues/29) | Modular platform integrations | Even if platform features are low priority now, building them tightly coupled creates technical debt |
-| 🟡 Medium | [NFR-2.1](https://github.com/djtarulis/cs690devops/issues/22) | Watchlist loads within 3 seconds | Acceptable startup time for a console app |
-| 🟡 Medium | [NFR-3.2](https://github.com/djtarulis/cs690devops/issues/24) | Platform data refreshes regularly | Only relevant once platform integration is built |
-| 🟡 Medium | [NFR-6.2](https://github.com/djtarulis/cs690devops/issues/30) | Onboarding documentation | Important for maintainability; less urgent than user-facing features |
-| 🟢 Low | [NFR-4.1](https://github.com/djtarulis/cs690devops/issues/25) | Unlimited watchlist size | Not a real constraint for a personal-use console app at MVP scale |
-| 🟢 Low | [NFR-4.2](https://github.com/djtarulis/cs690devops/issues/26) | Accommodate new platforms | Follows from NFR-6.1; only relevant in later iterations |
-| 🟢 Low | [NFR-5.1](https://github.com/djtarulis/cs690devops/issues/27) | Secure data storage | Local personal data on a personal machine is low risk at MVP scale |
-| 🟢 Low | [NFR-5.2](https://github.com/djtarulis/cs690devops/issues/28) | No third-party data sharing | No external integrations exist yet at MVP stage |
+| 🔴 High | [NFR-3.1](https://github.com/djtarulis/CS690FinalProject/issues/19) | Data must persist reliably | Without persistence, the app is useless — users lose all their data on exit |
+| 🔴 High | [NFR-1.1](https://github.com/djtarulis/CS690FinalProject/issues/17) | Add a title in under 10 seconds | A slow capture flow breaks the quick-capture use case entirely |
+| 🔴 High | [NFR-6.1](https://github.com/djtarulis/CS690FinalProject/issues/25) | Modular platform integrations | Even if platform features are low priority now, building them tightly coupled creates technical debt |
+| 🟡 Medium | [NFR-2.1](https://github.com/djtarulis/CS690FinalProject/issues/18) | Watchlist loads within 3 seconds | Acceptable startup time for a console app |
+| 🟡 Medium | [NFR-3.2](https://github.com/djtarulis/CS690FinalProject/issues/20) | Platform data refreshes regularly | Only relevant once platform integration is built |
+| 🟡 Medium | [NFR-6.2](https://github.com/djtarulis/CS690FinalProject/issues/26) | Onboarding documentation | Important for maintainability; less urgent than user-facing features |
+| 🟢 Low | [NFR-4.1](https://github.com/djtarulis/CS690FinalProject/issues/21) | Unlimited watchlist size | Not a real constraint for a personal-use console app at MVP scale |
+| 🟢 Low | [NFR-4.2](https://github.com/djtarulis/CS690FinalProject/issues/22) | Accommodate new platforms | Follows from NFR-6.1; only relevant in later iterations |
+| 🟢 Low | [NFR-5.1](https://github.com/djtarulis/CS690FinalProject/issues/23) | Secure data storage | Local personal data on a personal machine is low risk at MVP scale |
+| 🟢 Low | [NFR-5.2](https://github.com/djtarulis/CS690FinalProject/issues/24) | No third-party data sharing | No external integrations exist yet at MVP stage |
  
 ---
 
