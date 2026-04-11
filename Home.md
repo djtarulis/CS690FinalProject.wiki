@@ -1,5 +1,5 @@
 <html><body>
-<!--StartFragment--><html><head></head><body><h1>Project Requirements Wiki</h1>
+<!--StartFragment--><html><head></head><body><h1>Project Wiki</h1>
 <blockquote>
 <p>A centralized platform to help users track viewing progress, manage watchlists, and find where to watch their favorite content.</p>
 </blockquote>
