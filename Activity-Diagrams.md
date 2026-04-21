@@ -39,8 +39,8 @@ The user opens a watchlist entry, sets a priority (High / Medium / Low), and the
 ### UC-6 — Quick capture
  
 The user types a title name; the system shows live suggestions. Selecting a suggestion auto-fills details. Pressing Enter saves with defaults. Either path produces a confirmed entry.
- 
-![UC-6 Activity Diagram](docs/images/activity-uc6.png)
- 
+
+<img width="589" height="737" alt="UC-6 Quick Capture(2)" src="https://github.com/user-attachments/assets/ad7e1a16-57e5-4892-8f34-b7b18df32b23" />
+
 ---
 
