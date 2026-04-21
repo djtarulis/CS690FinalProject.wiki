@@ -1,6 +1,6 @@
 ## Domain Model
  
-The domain model represents the five core entities in StreamTrack and their relationships. Designed in Visual Paradigm Online.
+The domain model represents the five core entities in the project and their relationships. Designed in Visual Paradigm Online.
  
 **Classes**
  
