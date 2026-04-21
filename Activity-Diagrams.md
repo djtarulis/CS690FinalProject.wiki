@@ -8,7 +8,7 @@ One activity diagram per high-priority use case. Each uses swimlanes separating 
  
 The user selects a title in progress, chooses to update progress, and enters the new season/episode. The system validates, saves, and confirms.
  
-![UC-1 Activity Diagram](docs/images/activity-uc1.png)
+<img width="589" height="707" alt="UC-1 Track Viewing" src="https://github.com/user-attachments/assets/9a19979a-2930-4358-8d78-36cf17bbb6db" />
  
 ---
  
@@ -43,3 +43,4 @@ The user types a title name; the system shows live suggestions. Selecting a sugg
 ![UC-6 Activity Diagram](docs/images/activity-uc6.png)
  
 ---
+
