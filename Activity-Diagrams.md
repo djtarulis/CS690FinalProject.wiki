@@ -16,7 +16,7 @@ The user selects a title in progress, chooses to update progress, and enters the
  
 The user triggers "Add new title", types a name, optionally picks an autocomplete suggestion, fills in optional fields, and confirms. Cancelling returns without saving.
  
-![UC-2 Activity Diagram](docs/images/activity-uc2.png)
+<img width="589" height="707" alt="UC-2 SaveContent" src="https://github.com/user-attachments/assets/0a10db14-61bd-4f72-afe6-3a95be9ae157" />
  
 ---
  
