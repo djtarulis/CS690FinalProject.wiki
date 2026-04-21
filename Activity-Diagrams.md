@@ -31,9 +31,9 @@ The user views all entries. They can optionally apply filters or sorting before 
 ### UC-4 — Prioritize content
  
 The user opens a watchlist entry, sets a priority (High / Medium / Low), and the system saves it and re-renders the sorted list.
- 
-![UC-4 Activity Diagram](docs/images/activity-uc4.png)
- 
+
+<img width="589" height="707" alt="UC-4 Prioritize content" src="https://github.com/user-attachments/assets/944f8227-de05-4dde-9cde-a8c2fd309c5f" />
+
 ---
  
 ### UC-6 — Quick capture
