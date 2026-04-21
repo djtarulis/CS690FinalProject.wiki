@@ -1,0 +1,45 @@
+## Activity Diagrams
+ 
+One activity diagram per high-priority use case. Each uses swimlanes separating user actions (left) from system responses (right). Designed in Visual Paradigm Online.
+ 
+---
+ 
+### UC-1 — Track viewing progress
+ 
+The user selects a title in progress, chooses to update progress, and enters the new season/episode. The system validates, saves, and confirms.
+ 
+![UC-1 Activity Diagram](docs/images/activity-uc1.png)
+ 
+---
+ 
+### UC-2 — Save content for later
+ 
+The user triggers "Add new title", types a name, optionally picks an autocomplete suggestion, fills in optional fields, and confirms. Cancelling returns without saving.
+ 
+![UC-2 Activity Diagram](docs/images/activity-uc2.png)
+ 
+---
+ 
+### UC-3 — Browse personal watchlist
+ 
+The user views all entries. They can optionally apply filters or sorting before selecting an individual title to open its detail view.
+ 
+![UC-3 Activity Diagram](docs/images/activity-uc3.png)
+ 
+---
+ 
+### UC-4 — Prioritize content
+ 
+The user opens a watchlist entry, sets a priority (High / Medium / Low), and the system saves it and re-renders the sorted list.
+ 
+![UC-4 Activity Diagram](docs/images/activity-uc4.png)
+ 
+---
+ 
+### UC-6 — Quick capture
+ 
+The user types a title name; the system shows live suggestions. Selecting a suggestion auto-fills details. Pressing Enter saves with defaults. Either path produces a confirmed entry.
+ 
+![UC-6 Activity Diagram](docs/images/activity-uc6.png)
+ 
+---
