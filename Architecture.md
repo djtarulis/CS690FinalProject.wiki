@@ -10,6 +10,6 @@ The project uses a three-layer architecture on .NET 10. Business logic is isolat
  
 **External integration (future):** `SearchService` will eventually call a Platform API for streaming availability data. This is shown as a dashed dependency in the diagram and is out of scope for the MVP.
  
-![Architecture Diagram](docs/images/architecture.png)
+<img width="980" height="821" alt="CS690_Architecture_Diagram" src="https://github.com/user-attachments/assets/0e1c9286-1447-457d-9e44-5882be2f9c32" />
  
 ---
