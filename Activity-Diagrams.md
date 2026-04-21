@@ -19,12 +19,12 @@ The user triggers "Add new title", types a name, optionally picks an autocomplet
 <img width="589" height="707" alt="UC-2 SaveContent" src="https://github.com/user-attachments/assets/0a10db14-61bd-4f72-afe6-3a95be9ae157" />
  
 ---
- 
+
 ### UC-3 — Browse personal watchlist
  
 The user views all entries. They can optionally apply filters or sorting before selecting an individual title to open its detail view.
  
-![UC-3 Activity Diagram](docs/images/activity-uc3.png)
+<img width="590" height="816" alt="UC-3 Browse watchlist(1)" src="https://github.com/user-attachments/assets/6a14e896-3913-48e0-bf17-1cd3b4020a71" />
  
 ---
  
