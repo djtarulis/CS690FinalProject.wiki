@@ -69,6 +69,8 @@ If you have Git installed, open a terminal and run:
 ```bash
 git clone https://github.com/djtarulis/CS690FinalProject.git
 cd CS690FinalProject
+cd StreamTrack
+cd StreamTrackApp
 ```
 
 ---
