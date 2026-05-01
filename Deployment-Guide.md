@@ -12,10 +12,12 @@
   - [Option A — Download as a ZIP (no Git required)](#option-a--download-as-a-zip-no-git-required)
   - [Option B — Clone with Git](#option-b--clone-with-git)
 - [Step 3 — Run the Application](#step-3--run-the-application)
+- [Loading Sample Data](#loading-sample-data)
 - [Platform-Specific Notes](#platform-specific-notes)
   - [Windows](#windows)
   - [macOS](#macos)
   - [Linux](#linux)
+  - [GitHub Codespaces](#github-codespaces)
 - [Where Your Data is Stored](#where-your-data-is-stored)
 - [Updating to a New Version](#updating-to-a-new-version)
 - [Uninstalling](#uninstalling)
@@ -26,11 +28,11 @@
  
 | Requirement | Details |
 |-------------|---------|
-| Operating system | Windows 10/11, macOS 12+, or any modern Linux distro |
+| Operating system | Windows 10/11, macOS 12+, any modern Linux distro, or GitHub Codespaces |
 | .NET runtime | .NET 10 SDK (free, from Microsoft) |
 | Disk space | ~150 MB for the .NET SDK; the app itself is under 1 MB |
 | Internet | Only needed once to download the SDK and NuGet packages |
-| Terminal | Any terminal app — Windows Terminal, PowerShell, macOS Terminal, bash |
+| Terminal | Any terminal — Windows Terminal, PowerShell, macOS Terminal, bash |
  
 ---
  
@@ -50,6 +52,8 @@ If not, download and install the SDK from Microsoft:
  
 Choose the **SDK** (not the Runtime) for your operating system and follow the installer. After installing, close and reopen your terminal, then verify with `dotnet --version` again.
  
+> **GitHub Codespaces** — the .NET SDK is already installed. Skip directly to Step 3.
+ 
 ---
  
 ## Step 2 — Download StreamTrack
@@ -59,10 +63,8 @@ Choose the **SDK** (not the Runtime) for your operating system and follow the in
 1. Go to **[https://github.com/djtarulis/CS690FinalProject](https://github.com/djtarulis/CS690FinalProject)**
 2. Click the green **Code** button
 3. Click **Download ZIP**
-4. Extract the ZIP to a folder of your choice (e.g. `C:\Projects\CS690FinalProject` or `~/CS690FinalProject`)
+4. Extract the ZIP to a folder of your choice
 ### Option B — Clone with Git
- 
-If you have Git installed, open a terminal and run:
  
 ```bash
 git clone https://github.com/djtarulis/CS690FinalProject.git
@@ -72,16 +74,14 @@ git clone https://github.com/djtarulis/CS690FinalProject.git
  
 ## Step 3 — Run the Application
  
-Open a terminal, navigate into the `StreamTrackApp` folder inside the project, and run:
+Navigate into the `StreamTrackApp` folder and run:
  
 ```bash
 cd CS690FinalProject/StreamTrack/StreamTrackApp
 dotnet run
 ```
  
-The first time you run this, .NET will automatically download the Spectre.Console dependency from NuGet (requires internet). This takes about 10–30 seconds. Every subsequent launch is instant.
- 
-You should see the StreamTrack main menu appear in your terminal.
+The first time you run this, .NET will automatically download Spectre.Console from NuGet (requires internet). This takes about 10–30 seconds. Every subsequent launch is instant.
  
 ---
  
@@ -89,58 +89,62 @@ You should see the StreamTrack main menu appear in your terminal.
  
 ### Windows
  
-Open **PowerShell** or **Windows Terminal** and navigate to the project folder:
- 
 ```powershell
 cd C:\Projects\CS690FinalProject\StreamTrack\StreamTrackApp
 dotnet run
 ```
  
-> **Tip:** Use **Windows Terminal** rather than the legacy `cmd.exe` prompt. Windows Terminal renders Spectre.Console's colours and borders correctly.
+> Use **Windows Terminal** rather than `cmd.exe`. Windows Terminal renders Spectre.Console's colours and box-drawing characters correctly.
  
 ### macOS
  
-Open the **Terminal** app and navigate to the project folder:
- 
 ```bash
 cd ~/CS690FinalProject/StreamTrack/StreamTrackApp
 dotnet run
 ```
  
-If you see a security warning the first time you run `dotnet`, go to **System Settings → Privacy & Security** and allow it.
+If you see a security warning the first time, go to **System Settings → Privacy & Security** and allow it.
  
 ### Linux
  
-Open any terminal emulator and run:
- 
 ```bash
 cd ~/CS690FinalProject/StreamTrack/StreamTrackApp
 dotnet run
 ```
  
-If `dotnet` is not found after installing the SDK, you may need to add it to your PATH:
+If `dotnet` is not found after installing the SDK, add it to your PATH:
  
 ```bash
 export PATH=$PATH:$HOME/.dotnet
 ```
  
-Add that line to your `~/.bashrc` or `~/.zshrc` to make it permanent.
+Add that line to `~/.bashrc` or `~/.zshrc` to make it permanent.
+ 
+### GitHub Codespaces
+ 
+The .NET SDK is pre-installed. Open a Codespace from the repository, then:
+ 
+```bash
+cd StreamTrack/StreamTrackApp
+dotnet run
+```
+ 
+Your data is stored at `~/.config/StreamTrack/watchlist.json` inside the Codespace. Note that Codespace storage is ephemeral — if you destroy the Codespace your data is lost unless you commit the file or back it up elsewhere.
  
 ---
  
 ## Where Your Data is Stored
  
-StreamTrack saves your watchlist automatically after every action. You never need to save manually.
+StreamTrack saves your watchlist automatically after every action. No manual saving is needed.
  
-| Platform | File location |
-|----------|--------------|
+| Environment | File location |
+|-------------|--------------|
 | Windows | `%APPDATA%\StreamTrack\watchlist.json` |
 | macOS | `~/.config/StreamTrack/watchlist.json` |
 | Linux | `~/.config/StreamTrack/watchlist.json` |
+| GitHub Codespaces | `~/.config/StreamTrack/watchlist.json` |
  
-To find this file on Windows, paste `%APPDATA%\StreamTrack` into the File Explorer address bar and press Enter.
- 
-You can back this file up, move it to another machine, or open it in any text editor — it is plain JSON.
+The file is plain JSON and can be opened in any text editor, backed up, or copied to another machine.
  
 ---
  
@@ -150,7 +154,7 @@ You can back this file up, move it to another machine, or open it in any text ed
  
 1. Download the latest ZIP from the repository
 2. Extract it over your existing folder
-3. Run `dotnet run` from `StreamTrack/StreamTrackApp` as normal — your data file is stored separately and will not be affected
+3. Run `dotnet run` from `StreamTrack/StreamTrackApp` as normal — your data file is stored separately and is never affected
 ### If you cloned with Git
  
 ```bash
@@ -160,39 +164,36 @@ cd StreamTrack/StreamTrackApp
 dotnet run
 ```
  
-Your watchlist data is stored outside the project folder and is never touched by a Git pull.
- 
 ---
  
 ## Uninstalling
  
-StreamTrack does not use a system installer, so there is nothing to uninstall through the Control Panel or System Settings.
- 
-To remove it completely:
+StreamTrack has no system installer. To remove it completely:
  
 1. Delete the project folder
-2. Optionally delete your data file:
+2. Optionally delete your data:
    - Windows: delete `%APPDATA%\StreamTrack\`
    - macOS / Linux: delete `~/.config/StreamTrack/`
-The .NET SDK itself can be uninstalled through your operating system's standard app uninstaller if you no longer need it.
- 
 ---
  
 ## Troubleshooting
  
 **`dotnet: command not found`**
-The .NET SDK is not installed or not on your PATH. Re-run the installer from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) and restart your terminal.
+The .NET SDK is not installed or not on your PATH. Reinstall from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) and restart your terminal.
  
 **`error: Unable to load the service index for source https://api.nuget.org`**
-Your network is blocking NuGet (common on corporate or university networks). Connect to a different network for the first `dotnet run`, then you can work offline afterward.
+Your network is blocking NuGet. Connect to a different network for the first `dotnet run`, then you can work offline afterward.
  
 **`The SDK version required ... could not be found`**
-You have a different version of .NET installed. Download the .NET 10 SDK specifically from [dotnet.microsoft.com/download/dotnet/10.0](https://dotnet.microsoft.com/download/dotnet/10.0).
+You have a different version of .NET installed. Download .NET 10 specifically from [dotnet.microsoft.com/download/dotnet/10.0](https://dotnet.microsoft.com/download/dotnet/10.0).
  
 **Display looks garbled or shows strange characters**
-Your terminal does not support ANSI escape codes. Switch to Windows Terminal, macOS Terminal, or a modern Linux terminal emulator. Avoid legacy `cmd.exe`.
+Your terminal does not support ANSI escape codes. Use Windows Terminal, macOS Terminal, or a modern Linux terminal emulator. Avoid `cmd.exe`.
  
-**My watchlist disappeared**
-Check that the data file exists at the path listed in [Where Your Data is Stored](#where-your-data-is-stored). If the file is missing, check folder permissions.
+**My watchlist disappeared after destroying a Codespace**
+Codespace storage is ephemeral. Back up your `watchlist.json` file by downloading it or committing it before destroying the Codespace.
+ 
+**My watchlist is empty after updating**
+Check that the data file exists at the path in [Where Your Data is Stored](#where-your-data-is-stored). The file is never touched by a `git pull`.
  
 ---
