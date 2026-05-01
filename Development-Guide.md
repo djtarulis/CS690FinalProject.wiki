@@ -61,6 +61,13 @@ dotnet restore
 dotnet run
 ```
  
+To load sample data so you can see all features immediately:
+ 
+```bash
+mkdir -p ~/.config/StreamTrack
+cp watchlist.json ~/.config/StreamTrack/watchlist.json
+```
+ 
 ### Local Machine
  
 ```bash
@@ -90,7 +97,7 @@ CS690FinalProject/
     │   ├── Program.cs             # Entry point
     │   ├── Models.cs              # Data types and enums
     │   ├── StorageService.cs      # JSON read/write
-    │   ├── WatchlistService.cs    # Business logic (filter, sort, add, remove, progress)
+    │   ├── WatchlistService.cs    # Business logic (filter, sort, search, tags, suggest...)
     │   ├── DisplayService.cs      # Pure text formatting helpers
     │   ├── Display.cs             # Spectre.Console rendering
     │   └── Menus.cs               # Interactive screens and user flows
@@ -108,59 +115,67 @@ CS690FinalProject/
 ### `Models.cs`
 Defines all data types. No logic, no I/O.
  
-- `WatchlistEntry` — the central record: title, type, status, priority, notes, source, timestamps, and episode progress
+- `WatchlistEntry` — the central record. Fields:
+  - `Id`, `Title`, `Type`, `Status`, `Priority`, `Notes`, `Source`, `AddedAt`
+  - `Platform` — the streaming service where the title can be watched (FR-5.1)
+  - `Tags` — a list of freeform category labels (FR-3.2)
+  - `WatchedAt` — timestamp set automatically when status is changed to Watched (FR-1.3)
+  - `CurrentSeason`, `CurrentEpisode`, `TotalSeasons`, `TotalEpisodes` — episode progress
 - `WatchStatus` enum — `WantToWatch | Watching | Watched`
 - `TitleType` enum — `Movie | Series | MiniSeries`
 - `Priority` enum — `High | Medium | Low`
 ### `StorageService.cs`
 Handles all file I/O. Two public methods, both accepting an optional `filePath` parameter:
  
-- `Load(string? filePath = null)` — reads `watchlist.json` and deserializes it; returns an empty list if the file does not exist. When called without arguments, uses the AppData path. When called with a path (by tests), uses that path instead.
+- `Load(string? filePath = null)` — reads `watchlist.json` and deserializes it; returns an empty list if the file does not exist. When called without arguments uses the AppData path; when called with a path (by tests) uses that path instead.
 - `Save(List<WatchlistEntry> entries, string? filePath = null)` — serializes and overwrites the JSON file. Same optional path behaviour as `Load`.
-Enum values are serialized as strings (not integers) for human readability. The optional path parameter allows full testing without touching the real user data file.
+Enum values are serialized as strings (not integers) for human readability.
  
 ### `WatchlistService.cs`
-Contains all business logic for operating on the watchlist. No console I/O, no file I/O — fully unit-testable. Key methods:
+Contains all business logic. No console I/O, no file I/O — fully unit-testable. Key methods:
  
-- `Filter(entries, statusFilter)` — returns entries matching a status, or all entries if filter is null
-- `Sort(entries, sortMode)` — returns a sorted copy by `"Priority"`, `"Title (A-Z)"`, `"Status"`, or `"Date Added"`; does not mutate the original list
-- `Add(entries, title, ...)` — creates a new entry with full or default fields and appends it to the list; returns the new entry
-- `Remove(entries, entry)` — removes an entry from the list; returns true if removed
-- `UpdateProgress(entry, season, episode, ...)` — sets season/episode and auto-promotes status from WantToWatch → Watching
-- `SetStatus(entry, status)` — explicitly sets any status on any entry
+- `Filter(entries, statusFilter)` — returns entries matching a status, or all if filter is null
+- `FilterByTag(entries, tag)` — returns entries that contain a given tag (case-insensitive)
+- `Search(entries, term)` — case-insensitive substring match on title (FR-6.2)
+- `Sort(entries, sortMode)` — returns a sorted copy; does not mutate the original
+- `Add(entries, title, ...)` — creates and appends a new entry; returns it
+- `Remove(entries, entry)` — removes an entry; returns true if removed
+- `UpdateProgress(entry, season, episode, ...)` — sets episode position; auto-promotes WantToWatch → Watching
+- `SetStatus(entry, status)` — sets status; auto-stamps `WatchedAt` when set to Watched; clears it otherwise
+- `AddTag(entry, tag)` — adds a tag if not already present (case-insensitive dedup) (FR-3.2)
+- `RemoveTag(entry, tag)` — removes a tag (FR-3.2)
+- `AllTags(entries)` — returns all unique tags across all entries, sorted alphabetically
+- `Suggest(entries)` — returns the highest-priority WantToWatch entry, ties broken by most recently added (FR-4.3)
 ### `DisplayService.cs`
-Pure text-formatting helpers with no Spectre.Console dependency — fully unit-testable. `Display.cs` uses these methods internally to build its markup strings. Key methods:
+Pure text-formatting helpers with no Spectre.Console dependency — fully unit-testable. Key methods:
  
-- `StatusText(status)` — returns a plain label e.g. `"Want to Watch"`
-- `PriorityText(priority)` — returns `"High"`, `"Medium"`, or `"Low"`
-- `TypeText(type)` — returns `"Movie"`, `"Series"`, or `"Mini-Series"`
-- `ProgressText(entry)` — formats episode progress e.g. `"S2 Ep 4/10"`, `"Not started"`, or `"-"` for movies
-- `FormatDate(date)` — returns e.g. `"Mar 15, 2026"`
-- `BuildSummaryLine(entry)` — returns a full plain-text one-liner for any entry
+- `StatusText(status)` — plain label e.g. `"Want to Watch"`
+- `PriorityText(priority)` — `"High"`, `"Medium"`, or `"Low"`
+- `TypeText(type)` — `"Movie"`, `"Series"`, or `"Mini-Series"`
+- `ProgressText(entry)` — e.g. `"S2 Ep 4/10"`, `"Not started"`, or `"-"` for movies
+- `FormatDate(date)` — e.g. `"Mar 15, 2026"`
+- `BuildSummaryLine(entry)` — full plain-text one-liner for any entry
 ### `Display.cs`
-Owns all Spectre.Console rendering. Uses `DisplayService` for plain-text values and wraps them in colour markup. Key methods:
+Owns all Spectre.Console rendering. Uses `DisplayService` for plain-text values and wraps them in colour markup. The watchlist table now includes a **Platform** column. The entry detail panel now shows Platform, Tags, and WatchedAt when present.
  
-- `RenderWatchlist(entries)` — renders the full table
-- `RenderEntryDetail(entry)` — renders the single-entry panel
-- `StatusMarkup / PriorityMarkup / TypeMarkup` — return colour-coded markup strings
-- `Header()` — clears the screen and renders the app title rule
-- `Success / Info / Warn` — single-line status messages
 ### `Menus.cs`
-Contains all interactive logic as static methods. Delegates business logic to `WatchlistService`. The call tree is:
+Contains all interactive logic as static methods. The call tree is:
  
 ```
 RunMainMenu()
- ├── RunWatchlistMenu()          ← uses WatchlistService.Filter + Sort
+ ├── RunWatchlistMenu()            ← Filter (status + tag) + Sort
  │    └── OpenTitle()
  │         └── RunEntryDetail()
- │              ├── ChangeStatus()     ← calls WatchlistService.SetStatus
- │              ├── UpdateProgress()   ← calls WatchlistService.UpdateProgress
- │              └── EditDetails()
- ├── AddTitle(quick: false)      ← calls WatchlistService.Add   (FR-2.1)
- └── AddTitle(quick: true)       ← calls WatchlistService.Add   (FR-6.1)
+ │              ├── ChangeStatus()       ← WatchlistService.SetStatus
+ │              ├── UpdateProgress()     ← WatchlistService.UpdateProgress
+ │              ├── ManageTags()         ← WatchlistService.AddTag / RemoveTag
+ │              └── EditDetails()        ← includes Platform field
+ ├── RunWatchHistory()             ← FR-1.3 dedicated history screen
+ ├── RunSuggest()                  ← FR-4.3 suggestion panel
+ ├── RunSearch()                   ← FR-6.2 title search
+ ├── AddTitle(quick: false)        ← FR-2.1 full add (includes Platform)
+ └── AddTitle(quick: true)         ← FR-6.1 quick add
 ```
- 
-Every action that modifies data calls `StorageService.Save(entries)` immediately.
  
 ### `Program.cs`
 Three lines: load data, run the main menu, catch unexpected exceptions.
@@ -172,22 +187,23 @@ Three lines: load data, run the main menu, catch unexpected exceptions.
 ```csharp
 public class WatchlistEntry
 {
-    public Guid        Id             { get; set; }  // unique identifier
-    public string      Title          { get; set; }  // display name
-    public TitleType   Type           { get; set; }  // Movie | Series | MiniSeries
-    public WatchStatus Status         { get; set; }  // WantToWatch | Watching | Watched
-    public Priority    Priority       { get; set; }  // High | Medium | Low
-    public string      Notes          { get; set; }  // freeform notes
-    public string      Source         { get; set; }  // where the recommendation came from
-    public DateTime    AddedAt        { get; set; }  // creation timestamp
-    public int?        CurrentSeason  { get; set; }  // null = not started
-    public int?        CurrentEpisode { get; set; }
-    public int?        TotalSeasons   { get; set; }  // optional
-    public int?        TotalEpisodes  { get; set; }  // optional (per season)
+    public Guid         Id             { get; set; }  // unique identifier
+    public string       Title          { get; set; }  // display name
+    public TitleType    Type           { get; set; }  // Movie | Series | MiniSeries
+    public WatchStatus  Status         { get; set; }  // WantToWatch | Watching | Watched
+    public Priority     Priority       { get; set; }  // High | Medium | Low
+    public string       Notes          { get; set; }  // freeform notes
+    public string       Source         { get; set; }  // where the recommendation came from
+    public string       Platform       { get; set; }  // streaming service (FR-5.1)
+    public List<string> Tags           { get; set; }  // freeform categories (FR-3.2)
+    public DateTime     AddedAt        { get; set; }  // creation timestamp
+    public DateTime?    WatchedAt      { get; set; }  // set when Watched (FR-1.3)
+    public int?         CurrentSeason  { get; set; }  // null = not started
+    public int?         CurrentEpisode { get; set; }
+    public int?         TotalSeasons   { get; set; }  // optional
+    public int?         TotalEpisodes  { get; set; }  // optional (per season)
 }
 ```
- 
-The watchlist is stored as a flat JSON array. There is no relational structure — all data lives in one file.
  
 ---
  
@@ -197,7 +213,7 @@ The watchlist is stored as a flat JSON array. There is no relational structure �
 2. The list is passed into `Menus.RunMainMenu()`
 3. All screens delegate business logic to `WatchlistService`
 4. `Display.cs` uses `DisplayService` for plain-text values and wraps them in Spectre markup
-5. After any mutation, the screen calls `StorageService.Save(entries)` to persist immediately
+5. After any mutation, the screen calls `StorageService.Save(entries)` immediately
 6. The app loops on the main menu until the user selects Exit
 There is no background thread, no async I/O, and no caching layer.
  
@@ -207,18 +223,22 @@ There is no background thread, no async I/O, and no caching layer.
  
 ### Running Tests
  
-```bash
-# From the repo root
-cd StreamTrack/StreamTrack.Tests
-dotnet test
+From anywhere in the repo (if a solution file is present):
  
-# With detailed output
+```bash
+dotnet test
+```
+ 
+Or from the test project folder directly:
+ 
+```bash
+cd StreamTrack/StreamTrack.Tests
 dotnet test --logger "console;verbosity=detailed"
 ```
  
 ### Test Project Structure
  
-The test project references only the source files that have no Spectre.Console dependency. `Display.cs` and `Menus.cs` are excluded because they require Spectre to compile. Source files are linked directly via relative `<Compile Include="...">` paths rather than a project reference, which avoids pulling in Spectre.Console as a transitive dependency.
+The test project references only the source files that have no Spectre.Console dependency. `Display.cs` and `Menus.cs` are excluded because they require Spectre to compile. Source files are linked via relative `<Compile Include="...">` paths rather than a project reference.
  
 ```xml
 <ItemGroup>
@@ -231,36 +251,34 @@ The test project references only the source files that have no Spectre.Console d
  
 ### What Is Tested
  
-| Test class | Module under test | Number of tests | What is covered |
-|------------|------------------|-----------------|-----------------|
-| `WatchlistServiceTests` | `WatchlistService` | 19 | Filtering by each status and edge cases, all four sort modes, sort immutability, progress tracking with and without totals, auto-promote rule, status changes, full and quick add, unique ID generation, remove |
-| `StorageServiceTests` | `StorageService` | 11 | Save/load round-trip, all field types preserved, null progress fields, enum string serialization, file creation, directory auto-creation, overwrite behaviour, empty list, GUID preservation |
-| `DisplayServiceTests` | `DisplayService` | 14 | All enum-to-text conversions (Theory), all five ProgressText cases, date formatting, BuildSummaryLine content and special character handling |
- 
-Each `StorageServiceTests` test runs in its own isolated temporary directory created in the constructor and deleted in `Dispose()`, so tests never touch AppData and never interfere with each other.
+| Test class | Module | Tests | What is covered |
+|------------|--------|-------|-----------------|
+| `WatchlistServiceTests` | `WatchlistService` | 34 | Filter, FilterByTag, Search, all sort modes, sort immutability, progress tracking, auto-promote, SetStatus with WatchedAt stamp/clear, AddTag/RemoveTag/AllTags dedup, Suggest priority logic, Add with platform, Remove |
+| `StorageServiceTests` | `StorageService` | 11 | Save/load round-trip, all fields preserved, null progress fields, enum string serialization, file/directory creation, overwrite, empty list, GUID preservation |
+| `DisplayServiceTests` | `DisplayService` | 14 | All enum labels (Theory), all ProgressText cases, date formatting, BuildSummaryLine |
  
 ### Design Philosophy
  
-The three modules chosen for testing were specifically written without any Spectre.Console imports so they can run without a terminal. `WatchlistService` was extracted from `Menus.cs` to separate business rules from console interaction. `DisplayService` was extracted from `Display.cs` to separate text formatting from rendering. This keeps `Menus.cs` and `Display.cs` as thin wrappers that are difficult to unit test (they require user input and a live terminal) while ensuring all meaningful logic is covered by tests.
+`WatchlistService` was extracted from `Menus.cs` to separate business rules from console interaction. `DisplayService` was extracted from `Display.cs` to separate text formatting from rendering. Both are Spectre-free and fully testable. `Menus.cs` and `Display.cs` are thin wrappers that require a live terminal to test and are intentionally excluded from the test project.
  
 ---
  
 ## Adding a New Feature
  
-1. **If you need a new data field** — add it to `WatchlistEntry` in `Models.cs`. `System.Text.Json` ignores unknown fields by default, so existing saved files will still load fine.
-2. **If you need new business logic** — add a method to `WatchlistService.cs` and write a corresponding test in `WatchlistServiceTests.cs`.
-3. **If you need a new screen** — add a static method to `Menus.cs` and wire it into the relevant parent menu. Call `WatchlistService` for all logic rather than writing it inline.
-4. **If you need new formatting** — add a method to `DisplayService.cs` with a test, then consume it in `Display.cs` wrapped in Spectre markup.
+1. **New data field** — add to `WatchlistEntry` in `Models.cs`. `System.Text.Json` ignores unknown fields, so existing saved files load fine.
+2. **New business logic** — add a method to `WatchlistService.cs` with a corresponding test in `WatchlistServiceTests.cs`.
+3. **New screen** — add a static method to `Menus.cs` wired into the relevant parent menu. Delegate all logic to `WatchlistService`.
+4. **New formatting** — add a method to `DisplayService.cs` with a test, then use it in `Display.cs` wrapped in Spectre markup.
 5. **Always call `StorageService.Save(entries)`** immediately after any mutation.
 ---
  
 ## Code Conventions
  
 - **Nullable reference types are enabled.** Use `string?` for optional strings; non-nullable fields must be initialized.
-- **Enum values are serialized as strings** via `JsonStringEnumConverter` — do not change this, or existing saved files will break.
-- **All Spectre.Console markup** uses `[colour]text[/]` syntax. Use `Markup.Escape()` on any user-supplied string before embedding it in markup.
-- **No LINQ side-effects** — LINQ is used for filtering and sorting only; mutations go through explicit method calls on `WatchlistService`.
-- **No AnsiConsole calls outside `Display.cs` and `Menus.cs`** — `WatchlistService`, `StorageService`, and `DisplayService` must remain Spectre-free so they stay testable.
+- **Enum values are serialized as strings** via `JsonStringEnumConverter` — do not change this or existing saved files will break.
+- **All Spectre.Console markup** uses `[colour]text[/]` syntax. Always call `Markup.Escape()` on user-supplied strings before embedding them in markup.
+- **No LINQ side-effects** — LINQ is used for filtering and sorting only; mutations go through `WatchlistService`.
+- **No AnsiConsole calls outside `Display.cs` and `Menus.cs`** — `WatchlistService`, `StorageService`, and `DisplayService` must stay Spectre-free.
 ---
  
 ## Common Commands
@@ -270,14 +288,14 @@ The three modules chosen for testing were specifically written without any Spect
 cd StreamTrack/StreamTrackApp
 dotnet run
  
-# Run all tests
-cd StreamTrack/StreamTrack.Tests
+# Run all tests (from repo root with solution file)
 dotnet test
  
 # Run tests with verbose output
+cd StreamTrack/StreamTrack.Tests
 dotnet test --logger "console;verbosity=detailed"
  
-# Build only (check for compile errors)
+# Build only
 dotnet build
  
 # Restore NuGet packages
